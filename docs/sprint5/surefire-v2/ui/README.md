@@ -11,3 +11,4 @@
 - **Результат v1 (спринт 4):** 8/8 passed
 - **Результат v2 (прогін 1):** 8/8 passed (CatalogTest: 3/3, CheckoutTest: 2/2, LoginTest: 3/3; flaky не виявлено)
 - **Результат v2 (прогін 2):** 8/8 passed (CatalogTest: 3/3, CheckoutTest: 2/2, LoginTest: 3/3; flaky не виявлено)
+Юніт-частина цього прогону — модуль v1, не v2; звіти модуля v2 — `docs/sprint5/surefire-v2/`.
