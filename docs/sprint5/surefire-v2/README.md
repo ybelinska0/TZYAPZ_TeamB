@@ -9,3 +9,4 @@
 - **JDK:** 17.0.21.1 (Eclipse Adoptium)
 - **Maven:** 3.9.9
 - **Результат:** Tests run: 96, Failures: 3, Errors: 0
+Юніт-частина цього прогону — модуль v1, не v2; звіти модуля v2 — `docs/sprint5/surefire-v2/`.
