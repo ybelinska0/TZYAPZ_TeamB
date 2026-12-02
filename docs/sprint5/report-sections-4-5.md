@@ -1,7 +1,7 @@
-# Звіт про якість продукту — розділи 4–5 (чернетка)
+# Звіт про якість продукту — розділи 4–5
 
 **Задача:** S5-19 (TTS-96) · **Автор:** Бобров Павло (СМ) · **Рецензент:** Кочаров Давид (КТ)  
-**Стан:** чернетка від 24.11.2026. Дані спринтів 3–4 заповнено; місця `<…v2…>` заповнюються після регресії — з `regression-log.xlsx` (S5-07, S5-08, S5-10) і статусів дефектів (S5-11, S5-12). Для зшивання в `quality-report.docx` (S5-22).
+**Стан:** 02.12.2026 — заповнено за `regression-log.xlsx` (81 кейс, `main` `d1f5dad`) і GitHub Issues BUG-001…021. Для зшивання в `quality-report.docx` (S5-22).
 
 ---
 
@@ -52,7 +52,7 @@
 | Очікуваний результат | Після кроку 6 поле містить 99 без повідомлень про помилку; після кроку 7 — повідомлення про додавання, лічильник кошика показує 99 |
 | Автор / рецензент | Бобров П. / Кочаров Д., 28.10.2026 |
 | Результат Run 1 (27.10.2026, Бойко Є.) | passed |
-| Результат на v2 | `<з regression-log.xlsx: результат, дата, виконавець>` |
+| Результат на v2 (регресія С5) | passed — 24.11.2026, Матвієнко В. (блок A, demo build 2026-10-11). На build 2026-11-26 товар «Combination Pliers» — Out of stock, тож кейс на актуальному build не перевиконувався (ризик — розділи 7 і 9) |
 
 Кейс входить у трійку граничних кейсів GUI-30 / BL-10: TC-015 (0 — нижче межі) і TC-030 (100 — вище межі) у Run 1 впали з дефектами BUG-003 і BUG-002.
 
@@ -68,7 +68,19 @@
 
 ### 4.5. Ручні кейси на v2 (регресія, спринт 5)
 
-`<Заповнити з regression-log.xlsx після S5-07 і S5-08: дата прогону, виконавці (блок A — TC-001…016, Матвієнко В.; блок B — TC-017…032, Кочаров Д.), passed / failed / blocked, переходи v1 → v2 (стабільно / виправлено / не виправлено / регресія), кейси, що змінили результат.>`
+Прогін ручних кейсів на поточному demo — [`regression-log.xlsx`](regression-log.xlsx), аркуш «Підсумок».
+
+| Блок | Кейси | Виконавець | Дата | Build demo | passed | failed | blocked |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| A | TC-001…TC-016 | Матвієнко В. (ІТ) | 24.11.2026 | v2.5 (2026-10-11) | 11 | 5 | 0 |
+| B | TC-017…TC-032 | Кочаров Д. (КТ) | 27.11.2026 | v2.5 (2026-11-26) | 9 | 7 | 0 |
+| **Разом** | **32** | | | | **20** | **12** | **0** |
+
+Pass rate ручних кейсів на v2: 20 / 32 · 100 % = **62,5 %** (у С3 — 19 / 31 = 61,3 %).
+
+Переходи v1 → v2 для 31 кейса С3: стабільно passed — **19**, не виправлено (failed → failed) — **12**, виправлено — 0, регресій — 0. Новий кейс TC-032 (P-10) — passed. Жоден ручний кейс не змінив результат: дефекти demo ніхто не заявляв як виправлені, і всі 14 підтвердились (розділ 5.1).
+
+Обмеження прогону: блоки A і B виконано на різних build demo (2026-10-11 і 2026-11-26); у блоці B передумови TC-018, 019, 030, 031 адаптовано рішенням КТ від 27.11 (товар «Combination Pliers» став Out of stock) — див. `regression-plan.md`, розділ 8.
 
 ---
 
@@ -82,27 +94,27 @@
 
 | ID | Issue | Джерело | Вимога | Severity | Priority | Статус до регресії | Статус після регресії (v2) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| BUG-001 | [#11](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/11) | demo, TC-010 | F-60 | Major | P3 | New | `<…>` |
-| BUG-002 | [#12](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/12) | demo, TC-030 | GUI-30 | Minor | P3 | New | `<…>` |
-| BUG-003 | [#13](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/13) | demo, TC-015 | GUI-30 | Normal | P3 | New | `<…>` |
-| BUG-004 | [#14](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/14) | demo, TC-025 | U-30 | Minor | P3 | New | `<…>` |
-| BUG-005 | [#15](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/15) | demo, TC-022 | F-140 | Normal | P3 | New | `<…>` |
-| BUG-006 | [#16](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/16) | demo, TC-031 | F-100 | Major | P3 | New | `<…>` |
-| BUG-007 | [#17](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/17) | demo, TC-004 | GUI-10 | Trivial | P3 | New | `<…>` |
-| BUG-008 | [#18](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/18) | demo, TC-002 | U-20 | Minor | P3 | New | `<…>` |
-| BUG-009 | [#19](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/19) | demo, TC-026 | F-10 | Normal | P3 | New | `<…>` |
-| BUG-010 | [#20](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/20) | demo, TC-006 | F-30 | Normal | P3 | New | `<…>` |
-| BUG-011 | [#21](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/21) | demo, TC-019 | F-110 | Major | P3 | New | `<…>` |
-| BUG-012 | [#22](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/22) | demo, TC-019 | F-110 | Normal | P3 | New | `<…>` |
-| BUG-013 | [#23](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/23) | demo, TC-021 | F-130 | Minor | P3 | New | `<…>` |
-| BUG-014 | [#24](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/24) | demo, TC-026 | GUI-50 | Minor | P3 | New | `<…>` |
-| BUG-015 | [#27](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/27) | модуль v1, `DiscountCalculatorTest` | BL-50 | Major | P2 | New → Fixed (передано v2) | `<…>` |
-| BUG-016 | [#28](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/28) | модуль v1, `DiscountCalculatorTest` | BL-50 | Minor | P3 | New → Fixed (передано v2) | `<…>` |
-| BUG-017 | [#29](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/29) | модуль v1, `CartTest` | BL-10 | Normal | P3 | New → Fixed (передано v2) | `<…>` |
-| BUG-018 | [#30](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/30) | модуль v1, `CartTest`, `CartNormalCasesTest` | BL-20 | Major | P2 | New → Fixed (передано v2) | `<…>` |
-| BUG-019 | [#50](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/50) | модуль v1, `PromoCodeValidatorRulesTest` | BL-70 | Normal | P3 | New → Fixed (передано v2) | `<…>` |
-| BUG-020 | [#38](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/38) | модуль v1, `PromoCodeValidatorRulesTest`, `PromoCodeValidatorReasonsTest` | BL-70 | Major | P2 | New → Fixed (передано v2) | `<…>` |
-| BUG-021 | `<Issue — S5-13>` | регресія v2: модуль v2, `DiscountCalculatorTest.shippingFee_boundaries[2]` (на v1 — passed) | BL-60 | `<S5-13>` | `<S5-13>` | — | New |
+| BUG-001 | [#11](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/11) | demo, TC-010 | F-60 | Major | P3 | New | Open — підтверджено на v2, 24.11.2026 (TC-010) |
+| BUG-002 | [#12](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/12) | demo, TC-030 | GUI-30 | Minor | P3 | New | Open — підтверджено на v2, 27.11.2026 (TC-030) |
+| BUG-003 | [#13](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/13) | demo, TC-015 | GUI-30 | Normal | P3 | New | Open — підтверджено на v2, 24.11.2026 (TC-015) |
+| BUG-004 | [#14](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/14) | demo, TC-025 | U-30 | Minor | P3 | New | Open — підтверджено на v2, 27.11.2026 (TC-025) |
+| BUG-005 | [#15](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/15) | demo, TC-022 | F-140 | Normal | P3 | New | Open — підтверджено на v2, 27.11.2026 (TC-022) |
+| BUG-006 | [#16](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/16) | demo, TC-031 | F-100 | Major | P3 | New | Open — підтверджено на v2, 27.11.2026 (TC-031) |
+| BUG-007 | [#17](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/17) | demo, TC-004 | GUI-10 | Trivial | P3 | New | Open — підтверджено на v2, 24.11.2026 (TC-004) |
+| BUG-008 | [#18](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/18) | demo, TC-002 | U-20 | Minor | P3 | New | Open — підтверджено на v2, 24.11.2026 (TC-002) |
+| BUG-009 | [#19](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/19) | demo, TC-026 | F-10 | Normal | P3 | New | Open — підтверджено на v2, 27.11.2026 (TC-026) |
+| BUG-010 | [#20](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/20) | demo, TC-006 | F-30 | Normal | P3 | New | Open — підтверджено на v2, 24.11.2026 (TC-006) |
+| BUG-011 | [#21](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/21) | demo, TC-019 | F-110 | Major | P3 | New | Open — підтверджено на v2, 27.11.2026 (TC-019) |
+| BUG-012 | [#22](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/22) | demo, TC-019 | F-110 | Normal | P3 | New | Open — підтверджено на v2, 27.11.2026 (TC-019) |
+| BUG-013 | [#23](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/23) | demo, TC-021 | F-130 | Minor | P3 | New | Open — підтверджено на v2, 27.11.2026 (TC-021) |
+| BUG-014 | [#24](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/24) | demo, TC-026 | GUI-50 | Minor | P3 | New | Open — підтверджено на v2, 27.11.2026 (TC-026) |
+| BUG-015 | [#27](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/27) | модуль v1, `DiscountCalculatorTest` | BL-50 | Major | P2 | New → Fixed (передано v2) | Verified (затв. КТ 30.11.2026) |
+| BUG-016 | [#28](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/28) | модуль v1, `DiscountCalculatorTest` | BL-50 | Minor | P3 | New → Fixed (передано v2) | **Reopened** (тест падає на v2) |
+| BUG-017 | [#29](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/29) | модуль v1, `CartTest` | BL-10 | Normal | P3 | New → Fixed (передано v2) | Verified (затв. КТ 30.11.2026) |
+| BUG-018 | [#30](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/30) | модуль v1, `CartTest`, `CartNormalCasesTest` | BL-20 | Major | P2 | New → Fixed (передано v2) | Verified (затв. КТ 30.11.2026) |
+| BUG-019 | [#50](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/50) | модуль v1, `PromoCodeValidatorRulesTest` | BL-70 | Normal | P3 | New → Fixed (передано v2) | **Reopened** (тест падає на v2) |
+| BUG-020 | [#38](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/38) | модуль v1, `PromoCodeValidatorRulesTest`, `PromoCodeValidatorReasonsTest` | BL-70 | Major | P2 | New → Fixed (передано v2) | Verified (затв. КТ 30.11.2026) |
+| BUG-021 | [#81](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/81) | регресія v2: модуль v2, `DiscountCalculatorTest.shippingFee_boundaries[2]` (на v1 — passed) | BL-60 | Major | P2 | — | New |
 
 Статуси після регресії: модуль — `Verified → Closed` або `Reopened` з фактичним результатом на v2 (S5-11, затвердження КТ — S5-12); demo — `Open` («підтверджено на v2, дата») або `Closed (not reproducible)` з причиною. Новий регресійний дефект — окремий звіт `defects-regression.md` із «регресія v2» в заголовку (S5-13).
 
@@ -122,11 +134,23 @@
 
 За розділами SRS (одна вимога на дефект, разом із регресійним BUG-021): **F — 8, GUI — 4, BL — 7, нефункціональні (U) — 2; разом 21** — збігається з аркушем «Підсумок» матриці простежуваності.
 
-Розподіл **відкритих** дефектів після регресії (для критерію К1 і розділу 8): `<після S5-11, S5-12>`.
+Розподіл **відкритих** дефектів після регресії (для критерію K1 і розділу 8). Відкриті — 14 дефектів demo (Open, підтверджено на v2), 2 Reopened (BUG-016, BUG-019) і новий регресійний BUG-021; Verified — 4 (BUG-015, 017, 018, 020).
+
+| Severity | Відкриті | з них Reopened / New |
+| --- | --- | --- |
+| Blocker | 0 | — |
+| Critical | 0 | — |
+| Major | 4 (BUG-001, 006, 011, 021) | BUG-021 (New) |
+| Normal | 6 (BUG-003, 005, 009, 010, 012, 019) | BUG-019 (Reopened) |
+| Minor | 6 (BUG-002, 004, 008, 013, 014, 016) | BUG-016 (Reopened) |
+| Trivial | 1 (BUG-007) | — |
+| **Разом** | **17** | 2 Reopened, 1 New |
+
+За priority відкриті: P1 — 0, P2 — 1 (BUG-021), P3 — 16. Відкритих Blocker / Critical немає (K1 виконано).
 
 ### 5.3. Приклад повного звіту — BUG-020
 
-[Issue #38](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/38) · модуль v1 · вимоги BL-70, BL-80 · Severity **Major**, Priority **P2** · рецензент Бойко Є. (14.11.2026)
+[Issue #38](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/38) · модуль v1 · вимога BL-70 · Severity **Major**, Priority **P2** · рецензент Бойко Є. (14.11.2026)
 
 - **Опис.** `PromoCodeValidator` ігнорує ознаку використання одноразового промокоду: `validate` визнає вже використаний одноразовий код придатним, а `apply` повертає для нього знижку замість `IllegalArgumentException`. За BL-70 код придатний лише тоді, коли одноразовий код ще не використаний; за BL-80 `apply` перевіряє придатність і для непридатного коду кидає виняток із причиною відмови.
 - **Кроки.** Промокод `WINTER26`, `PERCENT 10`, строк дії 31.12.2026, `singleUse = true`, `used = true`; `today` = 30.12.2026, `subtotal` = 500.00. 1) `validate(...)`; 2) `apply(...)`; 3) те саме для значення 51 %.
@@ -134,4 +158,4 @@
 - **Очікувано.** 1) `valid = false`, причина «Код уже використано»; 2) `IllegalArgumentException` із цією причиною; 3) причина «Код уже використано» (вища за пріоритетом за BL-70). Крок 3 спирається на пропоноване уточнення BL-70, що чекає підтвердження замовника; кроки 1–2 — дефект незалежно від нього.
 - **Обґрунтування.** Major — один одноразовий код можна застосовувати необмежено, магазин втрачає гроші; P2 — зачіпає кожне застосування одноразового коду.
 - **Простежуваність.** Тести: `PromoCodeValidatorRulesTest.singleUseCodeMustNotBeUsed[2]`, `PromoCodeValidatorRulesTest.applyRejectsUsedSingleUseCode`, `PromoCodeValidatorReasonsTest.usedCodeReasonHasPriorityOverInvalidValue` (усі червоні на v1, у коді — коментар `BUG-020`). Середовище: модуль v1, JDK 17, Maven, `mvn test -Dtest=PromoCodeValidatorRulesTest,PromoCodeValidatorReasonsTest`.
-- **Результат на v2.** `<з S5-11: результат трьох тестів на v2, статус Verified → Closed або Reopened, дата, виконавець>`
+- **Результат на v2.** Усі три тести проходять на v2 (прогін `surefire-v2/`, 23.11.2026; перевірка — Матвієнко В., 24.11.2026). Статус **Verified**, затверджено КТ (Кочаров Д., 30.11.2026) — [коментарі в Issue #38](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/38).
