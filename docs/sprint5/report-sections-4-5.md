@@ -108,13 +108,13 @@ Pass rate ручних кейсів на v2: 20 / 32 · 100 % = **62,5 %** (у �
 | BUG-012 | [#22](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/22) | demo, TC-019 | F-110 | Normal | P3 | New | Open — підтверджено на v2, 27.11.2026 (TC-019) |
 | BUG-013 | [#23](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/23) | demo, TC-021 | F-130 | Minor | P3 | New | Open — підтверджено на v2, 27.11.2026 (TC-021) |
 | BUG-014 | [#24](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/24) | demo, TC-026 | GUI-50 | Minor | P3 | New | Open — підтверджено на v2, 27.11.2026 (TC-026) |
-| BUG-015 | [#27](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/27) | модуль v1, `DiscountCalculatorTest` | BL-50 | Major | P2 | New → Fixed (передано v2) | Verified (затв. КТ 30.11.2026) |
+| BUG-015 | [#27](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/27) | модуль v1, `DiscountCalculatorTest` | BL-50 | Major | P2 | New → Fixed (передано v2) | Closed (verified), 03.12.2026 |
 | BUG-016 | [#28](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/28) | модуль v1, `DiscountCalculatorTest` | BL-50 | Minor | P3 | New → Fixed (передано v2) | **Reopened** (тест падає на v2) |
-| BUG-017 | [#29](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/29) | модуль v1, `CartTest` | BL-10 | Normal | P3 | New → Fixed (передано v2) | Verified (затв. КТ 30.11.2026) |
-| BUG-018 | [#30](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/30) | модуль v1, `CartTest`, `CartNormalCasesTest` | BL-20 | Major | P2 | New → Fixed (передано v2) | Verified (затв. КТ 30.11.2026) |
+| BUG-017 | [#29](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/29) | модуль v1, `CartTest` | BL-10 | Normal | P3 | New → Fixed (передано v2) | Closed (verified), 03.12.2026 |
+| BUG-018 | [#30](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/30) | модуль v1, `CartTest`, `CartNormalCasesTest` | BL-20 | Major | P2 | New → Fixed (передано v2) | Closed (verified), 03.12.2026 |
 | BUG-019 | [#50](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/50) | модуль v1, `PromoCodeValidatorRulesTest` | BL-70 | Normal | P3 | New → Fixed (передано v2) | **Reopened** (тест падає на v2) |
-| BUG-020 | [#38](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/38) | модуль v1, `PromoCodeValidatorRulesTest`, `PromoCodeValidatorReasonsTest` | BL-70 | Major | P2 | New → Fixed (передано v2) | Verified (затв. КТ 30.11.2026) |
-| BUG-021 | [#81](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/81) | регресія v2: модуль v2, `DiscountCalculatorTest.shippingFee_boundaries[2]` (на v1 — passed) | BL-60 | Major | P2 | — | New |
+| BUG-020 | [#38](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/38) | модуль v1, `PromoCodeValidatorRulesTest`, `PromoCodeValidatorReasonsTest` | BL-70 | Major | P2 | New → Fixed (передано v2) | Closed (verified), 03.12.2026 |
+| BUG-021 | [#81](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/81) | регресія v2: модуль v2, `DiscountCalculatorTest.shippingFee_boundaries[2]` (на v1 — passed) | BL-60 | Major | P2 | — | Open (підтверджено КТ 01.12.2026) |
 
 Статуси після регресії: модуль — `Verified → Closed` або `Reopened` з фактичним результатом на v2 (S5-11, затвердження КТ — S5-12); demo — `Open` («підтверджено на v2, дата») або `Closed (not reproducible)` з причиною. Новий регресійний дефект — окремий звіт `defects-regression.md` із «регресія v2» в заголовку (S5-13).
 
@@ -134,17 +134,17 @@ Pass rate ручних кейсів на v2: 20 / 32 · 100 % = **62,5 %** (у �
 
 За розділами SRS (одна вимога на дефект, разом із регресійним BUG-021): **F — 8, GUI — 4, BL — 7, нефункціональні (U) — 2; разом 21** — збігається з аркушем «Підсумок» матриці простежуваності.
 
-Розподіл **відкритих** дефектів після регресії (для критерію K1 і розділу 8). Відкриті — 14 дефектів demo (Open, підтверджено на v2), 2 Reopened (BUG-016, BUG-019) і новий регресійний BUG-021; Verified — 4 (BUG-015, 017, 018, 020).
+Розподіл **відкритих** дефектів після регресії (для критерію K1 і розділу 8). Відкриті — 14 дефектів demo (Open, підтверджено на v2), 2 Reopened (BUG-016, BUG-019) і новий регресійний BUG-021; Closed (verified) — 4 (BUG-015, 017, 018, 020).
 
-| Severity | Відкриті | з них Reopened / New |
+| Severity | Відкриті | з них Reopened / регресійні |
 | --- | --- | --- |
 | Blocker | 0 | — |
 | Critical | 0 | — |
-| Major | 4 (BUG-001, 006, 011, 021) | BUG-021 (New) |
+| Major | 4 (BUG-001, 006, 011, 021) | BUG-021 (регресійний) |
 | Normal | 6 (BUG-003, 005, 009, 010, 012, 019) | BUG-019 (Reopened) |
 | Minor | 6 (BUG-002, 004, 008, 013, 014, 016) | BUG-016 (Reopened) |
 | Trivial | 1 (BUG-007) | — |
-| **Разом** | **17** | 2 Reopened, 1 New |
+| **Разом** | **17** | 2 Reopened, 1 регресійний |
 
 За priority відкриті: P1 — 0, P2 — 1 (BUG-021), P3 — 16. Відкритих Blocker / Critical немає (K1 виконано).
 
@@ -158,4 +158,4 @@ Pass rate ручних кейсів на v2: 20 / 32 · 100 % = **62,5 %** (у �
 - **Очікувано.** 1) `valid = false`, причина «Код уже використано»; 2) `IllegalArgumentException` із цією причиною; 3) причина «Код уже використано» (вища за пріоритетом за BL-70). Крок 3 спирається на пропоноване уточнення BL-70, що чекає підтвердження замовника; кроки 1–2 — дефект незалежно від нього.
 - **Обґрунтування.** Major — один одноразовий код можна застосовувати необмежено, магазин втрачає гроші; P2 — зачіпає кожне застосування одноразового коду.
 - **Простежуваність.** Тести: `PromoCodeValidatorRulesTest.singleUseCodeMustNotBeUsed[2]`, `PromoCodeValidatorRulesTest.applyRejectsUsedSingleUseCode`, `PromoCodeValidatorReasonsTest.usedCodeReasonHasPriorityOverInvalidValue` (усі червоні на v1, у коді — коментар `BUG-020`). Середовище: модуль v1, JDK 17, Maven, `mvn test -Dtest=PromoCodeValidatorRulesTest,PromoCodeValidatorReasonsTest`.
-- **Результат на v2.** Усі три тести проходять на v2 (прогін `surefire-v2/`, 23.11.2026; перевірка — Матвієнко В., 24.11.2026). Статус **Verified**, затверджено КТ (Кочаров Д., 30.11.2026) — [коментарі в Issue #38](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/38).
+- **Результат на v2.** Усі три тести проходять на v2 (прогін `surefire-v2/`, 23.11.2026; перевірка — Матвієнко В., 24.11.2026). Статус **Closed (verified)**, 03.12.2026 (затверджено КТ 30.11.2026, закрито Кочаровим Д. 03.12.2026) — [коментарі в Issue #38](https://github.com/ybelinska0/TZYAPZ_TeamB/issues/38).
