@@ -2,7 +2,7 @@
 
 # BUG-021: Регресія v2 — доставка для суми 1500,00 грн нараховує 120,00 грн замість 0,00 грн (BL-60)
 
-**Severity:** Major   **Priority:** P2   **Status:** New
+**Severity:** Major   **Priority:** P2   **Status:** Open
 **Linked:** unit test `DiscountCalculatorTest#shippingFee_boundaries(String, String)[2]` (результат на v1: `passed`); requirement BL-60; GitHub Issue #81 (мітка `module`)
 
 ### Description
@@ -36,4 +36,4 @@ Severity Major: порушено бізнес-правило BL-60 на межо
 Матвієнко В. (ІТ), 30.11.2026
 
 ### Reviewer
-Кочаров Д. (КТ) / Бобров П. (СМ) — на перевірці
+Кочаров Д. (КТ) / Бобров П. (СМ) — Кочаров Д. (КТ), 01.12.2026 — прийнято
